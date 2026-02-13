@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stick Fighter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Menu Page -->
+  <div id="menuPage" class="page">
+    <div class="menu-container">
+      <h1>Stick Fighter</h1>
+      <button id="menuStartBtn" class="btn-large">Start Fight</button>
+      <button id="menuSettingsBtn" class="btn-large">Settings</button>
+    </div>
+  </div>
+
+  <!-- Game Page -->
+  <div id="gamePage" class="page hidden">
+    <canvas id="gameCanvas" width="900" height="400"></canvas>
+    <div id="gameHud" class="game-hud"></div>
+    <div id="gameOverOverlay" class="overlay hidden">
+      <div class="overlay-content">
+        <h2 id="gameOverText">Player wins!</h2>
+        <button id="gameOverMenuBtn" class="btn-large">Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Page -->
+  <div id="settingsPage" class="page hidden">
+    <div class="settings-container">
+      <h1>Settings</h1>
+      <div class="setting-row">
+        <label>Movement Speed:</label>
+        <input id="settingsSpeed" type="range" min="1" max="6" step="0.1" value="3">
+        <span id="settingsSpeedValue">3.0</span>
+      </div>
+      <div class="setting-row">
+        <label>Background:</label>
+        <select id="bgSelector">
+          <option value="default">Default (Blue Sky)</option>
+        </select>
+        <input type="text" id="customBgInput" placeholder="Or enter filename (e.g., image.jpg)">
+      </div>
+      <button id="settingsBackBtn" class="btn-large">Back to Menu</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
